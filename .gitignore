@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+.coverage
+htmlcov/
+testResults.xml
+coverage.xml
+# never commit generated credentials or local reports
+*creds*.csv
+*credentials*.csv
+reports/
+.env
