@@ -1,0 +1,39 @@
+{
+    "tool": "health_check.sh",
+    "version": "1.0.0",
+    "host": "demo-rocky",
+    "os": "Rocky Linux 9.9 (Blue Onyx)",
+    "timestamp": "2026-12-25T04:46:55Z",
+    "status": "warning",
+    "exit_code": 1,
+    "thresholds": {
+        "warn_pct": 80,
+        "crit_pct": 90
+    },
+    "checks": [
+        {
+            "name": "disk:/",
+            "status": "ok",
+            "message": "/ is 4% used (warn 80%, crit 90%)",
+            "mount": "/",
+            "filesystem": "overlay",
+            "used_pct": 4,
+            "size_kb": 1055762868,
+            "avail_kb": 964087724
+        },
+        {
+            "name": "updates",
+            "status": "warning",
+            "message": "29 pending update(s), 23 security",
+            "manager": "dnf",
+            "pending": 29,
+            "security": 23
+        },
+        {
+            "name": "reboot",
+            "status": "unknown",
+            "message": "cannot determine reboot state (no flag file, needs-restarting not installed)",
+            "reboot_required": null
+        }
+    ]
+}

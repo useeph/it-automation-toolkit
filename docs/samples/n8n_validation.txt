@@ -1,0 +1,13 @@
+$ n8n import:workflow --input=n8n/health_check_workflow.json
+n8n 3.7.6
+Starting migration AllowImportSourceOnAiPreference1795524706285
+Finished migration AllowImportSourceOnAiPreference1795524706285
+Importing 1 workflows...
+Successfully imported 1 workflow.
+imported: IT Toolkit - Scheduled Health Check - 7 nodes
+
+$ node n8n/test_parse_node.js
+n8n Parse JSON report node: 3 scenarios passed
+example alert text:
+- unknown [error]
+    could not parse output (exit 127): bash: /opt/x/health_check.sh: No such file or directory

@@ -1,0 +1,26 @@
+# SSH demo: healthcheck.py (runner) checks two disposable Linux containers over SSH.
+#   docker compose -f examples/ssh-demo/docker-compose.yml up --build --abort-on-container-exit --exit-code-from runner
+#   docker compose -f examples/ssh-demo/docker-compose.yml down -v
+name: healthcheck-ssh-demo
+
+services:
+  ubuntu-target:
+    build: { context: ../.., dockerfile: examples/ssh-demo/Dockerfile.ubuntu }
+    hostname: ubuntu-target
+    volumes: [ "keys:/keys:ro" ]
+
+  rocky-target:
+    build: { context: ../.., dockerfile: examples/ssh-demo/Dockerfile.rocky }
+    hostname: rocky-target
+    volumes: [ "keys:/keys:ro" ]
+
+  runner:
+    build: { context: ../.., dockerfile: examples/ssh-demo/Dockerfile.runner }
+    depends_on: [ ubuntu-target, rocky-target ]
+    volumes:
+      - "keys:/keys"
+      - "./out:/out"
+    command: [ "-i", "/app/hosts.demo.yaml", "-o", "/out/report.json", "--notify-on", "warning" ]
+
+volumes:
+  keys:

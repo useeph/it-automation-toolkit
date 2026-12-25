@@ -1,0 +1,9 @@
+# Disposable Rocky Linux SSH target with the toolkit installed at /opt/it-automation-toolkit
+FROM rockylinux:9
+RUN dnf install -y openssh-server python3 dnf-utils && dnf makecache \
+    && useradd -m -s /bin/bash ops
+COPY linux /opt/it-automation-toolkit/linux
+COPY examples/ssh-demo/target-entrypoint.sh /usr/local/bin/target-entrypoint.sh
+RUN chmod +x /usr/local/bin/target-entrypoint.sh /opt/it-automation-toolkit/linux/*.sh
+EXPOSE 22
+ENTRYPOINT ["/usr/local/bin/target-entrypoint.sh"]

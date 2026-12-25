@@ -1,0 +1,92 @@
+Installing Pester 5...
+Installing PSScriptAnalyzer...
+PSScriptAnalyzer: no findings
+Pester v5.9.2
+
+Starting discovery in 1 files.
+Discovery found 54 tests in 152ms.
+Running tests.
+
+Running tests from '/toolkit/windows/tests/ITToolkit.Tests.ps1'
+Describing New-ITRandomPassword
+  [+] returns a read-only SecureString of the requested length 103ms (85ms|18ms)
+  [+] always contains upper, lower, digit and symbol characters 121ms (120ms|1ms)
+  [+] does not use ambiguous characters 131ms (131ms|1ms)
+  [+] produces unique values 95ms (95ms|1ms)
+  [+] rejects lengths below 12 13ms (13ms|1ms)
+
+Describing Test-ITUserName
+  [+] accepts jdoe 7ms (4ms|2ms)
+  [+] accepts j.doe 2ms (1ms|1ms)
+  [+] accepts svc-backup01 2ms (1ms|1ms)
+  [+] accepts aaaaaaaaaaaaaaaaaaaa 1ms (1ms|1ms)
+  [+] rejects "" 3ms (2ms|1ms)
+  [+] rejects "   " 1ms (1ms|1ms)
+  [+] rejects "aaaaaaaaaaaaaaaaaaaaa" 1ms (1ms|1ms)
+  [+] rejects "bad/name" 2ms (1ms|1ms)
+  [+] rejects "bad:name" 1ms (1ms|1ms)
+  [+] rejects "user@corp" 2ms (1ms|1ms)
+  [+] rejects "..." 1ms (1ms|1ms)
+  [+] rejects "trailing." 1ms (1ms|1ms)
+
+Describing ConvertTo-ITInstallDate
+  [+] converts yyyyMMdd 7ms (6ms|1ms)
+  [+] returns null for invalid dates 7ms (6ms|1ms)
+  [+] returns null for garbage 2ms (1ms|1ms)
+  [+] returns null for null 2ms (1ms|1ms)
+
+Describing Get-ITSoftwareInventory
+  [+] returns only real products from both 64-bit and 32-bit keys 82ms (80ms|2ms)
+  [+] tags architecture and scope 24ms (23ms|1ms)
+  [+] normalises install dates 11ms (10ms|1ms)
+  [+] includes the current user hive only when asked 21ms (21ms|1ms)
+  [+] converts cleanly to JSON and CSV 35ms (34ms|1ms)
+
+Describing Get-ITDiskStatus
+  [+] classifies disks against thresholds 23ms (21ms|2ms)
+  [+] skips zero-size volumes 4ms (4ms|1ms)
+  [+] reports free percentage and GB 8ms (7ms|1ms)
+  [+] queries only local fixed disks 38ms (37ms|1ms)
+
+Describing Get-ITUpdateStatus
+  [+] is ok when nothing is pending 17ms (16ms|1ms)
+ Context with pending updates
+   [+] warns by default and counts security updates 9ms (6ms|2ms)
+   [+] is critical with -SecurityIsCritical 3ms (3ms|1ms)
+   [+] respects WarnCount 5ms (4ms|1ms)
+  [+] returns unknown (not a crash) when the COM query fails 16ms (10ms|6ms)
+
+Describing Get-ITRebootStatus
+  [+] is ok when no flag is present 26ms (25ms|1ms)
+  [+] detects the Windows Update RebootRequired key 15ms (15ms|1ms)
+  [+] detects CBS and pending file renames together 18ms (17ms|1ms)
+
+Describing Get-ITOverallStatus
+  [+] maps ok ok to ok/0 9ms (7ms|2ms)
+  [+] maps ok unknown to ok/0 2ms (2ms|1ms)
+  [+] maps ok warning to warning/1 2ms (2ms|0ms)
+  [+] maps warning critical ok to critical/2 2ms (2ms|1ms)
+  [+] handles an empty list 2ms (1ms|1ms)
+
+Describing New-ITOnboardUser
+What if: Performing the operation "Create local user" on target "jdoe".
+What if: Performing the operation "Add to local group" on target "jdoe -> Users".
+What if: Performing the operation "Add to local group" on target "jdoe -> Remote Desktop Users".
+What if: Performing the operation "Create folder" on target "C:\Users\Home\jdoe".
+What if: Performing the operation "Create folder" on target "C:\Shares\jdoe".
+  [+] makes no changes with -WhatIf 74ms (73ms|1ms)
+  [+] creates the user, groups, folders and ACLs 109ms (108ms|1ms)
+  [+] skips users that already exist 23ms (22ms|1ms)
+  [+] fails when a group does not exist 24ms (23ms|1ms)
+  [+] fails on an invalid name without touching the system 17ms (16ms|1ms)
+  [+] reports failure when account creation throws 25ms (24ms|0ms)
+
+Describing Entry-point scripts
+  [+] New-OnboardUser.ps1 parses without errors 9ms (7ms|2ms)
+  [+] Get-SoftwareInventory.ps1 parses without errors 4ms (3ms|0ms)
+  [+] Test-SystemHealth.ps1 parses without errors 4ms (3ms|0ms)
+  [+] ITToolkit.psm1 parses without errors 9ms (8ms|1ms)
+  [+] New-OnboardUser.ps1 supports -WhatIf 8ms (7ms|0ms)
+Tests completed in 1.7s
+Tests Passed: 54, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
+PowerShell 7.5.0 on Unix: Pester passed 54, failed 0

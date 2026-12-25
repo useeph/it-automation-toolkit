@@ -1,0 +1,11 @@
+# Disposable Ubuntu SSH target with the toolkit installed at /opt/it-automation-toolkit
+FROM ubuntu:24.04
+RUN apt-get update && apt-get install -y --no-install-recommends openssh-server python3 \
+    && mkdir -p /run/sshd \
+    && useradd -m -s /bin/bash ops
+# package lists are kept on purpose so health_check.sh can count pending updates
+COPY linux /opt/it-automation-toolkit/linux
+COPY examples/ssh-demo/target-entrypoint.sh /usr/local/bin/target-entrypoint.sh
+RUN chmod +x /usr/local/bin/target-entrypoint.sh /opt/it-automation-toolkit/linux/*.sh
+EXPOSE 22
+ENTRYPOINT ["/usr/local/bin/target-entrypoint.sh"]

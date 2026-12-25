@@ -1,0 +1,2 @@
+INFO report written to /tmp/r.json
+# exit code: 0

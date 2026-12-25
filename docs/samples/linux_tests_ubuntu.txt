@@ -1,0 +1,38 @@
+# environment: Ubuntu 24.04.5 LTS
+ok   - dry-run exits 0
+ok   - dry-run prints useradd
+ok   - dry-run does not create the user
+ok   - dry-run does not create the group
+ok   - invalid username rejected (exit 1)
+ok   - missing group without --create-groups fails
+ok   - real onboarding exits 0
+ok   - user alice exists
+ok   - alice in group devs
+ok   - alice in group support
+ok   - alice home exists
+ok   - share folder owned by alice
+ok   - share folder mode 700
+ok   - password file mode 600
+ok   - password is 20 chars
+ok   - password change forced at first login
+ok   - existing user is skipped with exit 1
+ok   - CSV mode exits 1 because one row is invalid
+ok   - CSV created bob
+ok   - CSV created carol in support
+ok   - credential file has 3 entries
+ok   - inventory csv exits 0
+ok   - inventory csv header
+ok   - inventory csv lists bash
+ok   - inventory json is valid
+ok   - inventory json lists bash
+ok   - invalid format exits 3
+ok   - health json is valid
+ok   - health exit code in 0..2
+ok   - health exit_code field matches exit status
+ok   - health has a disk check
+ok   - crit threshold 1% forces exit 2
+ok   - warn threshold 0% forces exit >= 1
+ok   - reboot flag detected
+ok   - warn >= crit is a usage error (exit 3)
+
+# passed: 35  failed: 0

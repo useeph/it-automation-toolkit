@@ -23,6 +23,7 @@ check() { local desc="$1"; shift; if "$@"; then ok "$desc"; else fail "$desc"; f
 
 json_valid() { python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$1"; }
 
+# shellcheck disable=SC1091
 echo "# environment: $(. /etc/os-release && echo "$PRETTY_NAME")"
 
 # --------------------------------------------------------- onboard_user.sh ---

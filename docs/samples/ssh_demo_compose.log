@@ -1,0 +1,160 @@
+ubuntu-target-1  | Server listening on 0.0.0.0 port 22.
+ubuntu-target-1  | Server listening on :: port 22.
+rocky-target-1   | Server listening on 0.0.0.0 port 22.
+rocky-target-1   | Server listening on :: port 22.
+ubuntu-target-1  | Connection closed by 172.22.0.4 port 54484 [preauth]
+ubuntu-target-1  | Connection closed by 172.22.0.4 port 54496 [preauth]
+ubuntu-target-1  | Connection closed by 172.22.0.4 port 54510 [preauth]
+ubuntu-target-1  | Unable to negotiate with 172.22.0.4 port 54512: no matching host key type found. Their offer: sk-ecdsa-sha2-nistp256@openssh.com [preauth]
+ubuntu-target-1  | Unable to negotiate with 172.22.0.4 port 54522: no matching host key type found. Their offer: sk-ssh-ed25519@openssh.com [preauth]
+rocky-target-1   | Connection closed by 172.22.0.4 port 52788 [preauth]
+rocky-target-1   | Connection closed by 172.22.0.4 port 52794 [preauth]
+rocky-target-1   | Connection closed by 172.22.0.4 port 52802 [preauth]
+rocky-target-1   | Unable to negotiate with 172.22.0.4 port 52812: no matching host key type found. Their offer: sk-ecdsa-sha2-nistp256@openssh.com [preauth]
+rocky-target-1   | Unable to negotiate with 172.22.0.4 port 52816: no matching host key type found. Their offer: sk-ssh-ed25519@openssh.com [preauth]
+runner-1         | INFO Connected (version 2.0, client OpenSSH_9.9)
+runner-1         | INFO Connected (version 2.0, client OpenSSH_9.6p1)
+runner-1         | WARNING host offline-host failed: [Errno -2] Name or service not known
+ubuntu-target-1  | Accepted publickey for ops from 172.22.0.4 port 54536 ssh2: ED25519 SHA256:FmbMv5HhqfrgFSzuzYzShKSN5DJSVKTgKVhERyUhVX8
+runner-1         | INFO Authentication (publickey) successful!
+rocky-target-1   | Accepted publickey for ops from 172.22.0.4 port 52828 ssh2: ED25519 SHA256:FmbMv5HhqfrgFSzuzYzShKSN5DJSVKTgKVhERyUhVX8
+runner-1         | INFO Authentication (publickey) successful!
+rocky-target-1   | Connection closed by 172.22.0.4 port 52828
+runner-1         | INFO report written to /out/report.json
+runner-1         | {
+runner-1         |   "generated_at": "2026-12-25T04:47:21Z",
+runner-1         |   "tool": "healthcheck.py",
+runner-1         |   "version": "1.0.0",
+runner-1         |   "status": "critical",
+runner-1         |   "exit_code": 2,
+runner-1         |   "summary": {
+runner-1         |     "total": 3,
+runner-1         |     "ok": 0,
+runner-1         |     "warning": 2,
+runner-1         |     "critical": 0,
+runner-1         |     "unreachable": 1,
+runner-1         |     "unknown": 0
+runner-1         |   },
+runner-1         |   "hosts": [
+runner-1         |     {
+runner-1         |       "name": "ubuntu-target",
+runner-1         |       "address": "ubuntu-target",
+runner-1         |       "status": "warning",
+runner-1         |       "report": {
+runner-1         |         "tool": "health_check.sh",
+runner-1         |         "version": "1.0.0",
+runner-1         |         "host": "ubuntu-target",
+runner-1         |         "os": "Ubuntu 24.04.5 LTS",
+runner-1         |         "timestamp": "2026-12-25T04:47:21Z",
+runner-1         |         "status": "warning",
+runner-1         |         "exit_code": 1,
+runner-1         |         "thresholds": {
+runner-1         |           "warn_pct": 80,
+runner-1         |           "crit_pct": 90
+runner-1         |         },
+runner-1         |         "checks": [
+runner-1         |           {
+runner-1         |             "name": "disk:/keys",
+runner-1         |             "status": "ok",
+runner-1         |             "message": "/keys is 4% used (warn 80%, crit 90%)",
+runner-1         |             "mount": "/keys",
+runner-1         |             "filesystem": "/dev/sde",
+runner-1         |             "used_pct": 4,
+runner-1         |             "size_kb": 1055762868,
+runner-1         |             "avail_kb": 964085208
+runner-1         |           },
+runner-1         |           {
+runner-1         |             "name": "disk:/",
+runner-1         |             "status": "ok",
+runner-1         |             "message": "/ is 4% used (warn 80%, crit 90%)",
+runner-1         |             "mount": "/",
+runner-1         |             "filesystem": "overlay",
+runner-1         |             "used_pct": 4,
+runner-1         |             "size_kb": 1055762868,
+runner-1         |             "avail_kb": 964085208
+runner-1         |           },
+runner-1         |           {
+runner-1         |             "name": "updates",
+runner-1         |             "status": "warning",
+runner-1         |             "message": "6 pending update(s), 6 security",
+runner-1         |             "manager": "apt",
+runner-1         |             "pending": 6,
+runner-1         |             "security": 6
+runner-1         |           },
+runner-1         |           {
+runner-1         |             "name": "reboot",
+runner-1         |             "status": "ok",
+runner-1         |             "message": "no reboot required",
+runner-1         |             "reboot_required": false,
+runner-1         |             "source": "/var/run/reboot-required (absent)"
+runner-1         |           }
+runner-1         |         ]
+runner-1         |       }
+runner-1         |     },
+runner-1         |     {
+runner-1         |       "name": "rocky-target",
+runner-1         |       "address": "rocky-target",
+runner-1         |       "status": "warning",
+runner-1         |       "report": {
+runner-1         |         "tool": "health_check.sh",
+runner-1         |         "version": "1.0.0",
+runner-1         |         "host": "rocky-target",
+runner-1         |         "os": "Rocky Linux 9.9 (Blue Onyx)",
+runner-1         |         "timestamp": "2026-12-25T04:47:21Z",
+runner-1         |         "status": "warning",
+runner-1         |         "exit_code": 1,
+runner-1         |         "thresholds": {
+runner-1         |           "warn_pct": 70,
+runner-1         |           "crit_pct": 85
+runner-1         |         },
+runner-1         |         "checks": [
+runner-1         |           {
+runner-1         |             "name": "disk:/keys",
+runner-1         |             "status": "ok",
+runner-1         |             "message": "/keys is 4% used (warn 70%, crit 85%)",
+runner-1         |             "mount": "/keys",
+runner-1         |             "filesystem": "/dev/sde",
+runner-1         |             "used_pct": 4,
+runner-1         |             "size_kb": 1055762868,
+runner-1         |             "avail_kb": 964085208
+runner-1         |           },
+runner-1         |           {
+runner-1         |             "name": "disk:/",
+runner-1         |             "status": "ok",
+runner-1         |             "message": "/ is 4% used (warn 70%, crit 85%)",
+runner-1         |             "mount": "/",
+runner-1         |             "filesystem": "overlay",
+runner-1         |             "used_pct": 4,
+runner-1         |             "size_kb": 1055762868,
+runner-1         |             "avail_kb": 964085208
+runner-1         |           },
+runner-1         |           {
+runner-1         |             "name": "updates",
+runner-1         |             "status": "warning",
+runner-1         |             "message": "30 pending update(s), 21 security",
+runner-1         |             "manager": "dnf",
+runner-1         |             "pending": 30,
+runner-1         |             "security": 21
+runner-1         |           },
+runner-1         |           {
+runner-1         |             "name": "reboot",
+runner-1         |             "status": "ok",
+runner-1         |             "message": "no reboot required",
+runner-1         |             "reboot_required": false,
+runner-1         |             "source": "needs-restarting"
+runner-1         |           }
+runner-1         |         ]
+runner-1         |       }
+runner-1         |     },
+runner-1         |     {
+runner-1         |       "name": "offline-host",
+runner-1         |       "address": "offline-host.invalid",
+runner-1         |       "status": "unreachable",
+runner-1         |       "error": "gaierror: [Errno -2] Name or service not known"
+runner-1         |     }
+runner-1         |   ],
+runner-1         |   "notifications": {}
+runner-1         | }
+ubuntu-target-1  | Received signal 15; terminating.
+rocky-target-1   | Received signal 15; terminating.
+# runner exit code: 2

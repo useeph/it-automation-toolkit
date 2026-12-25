@@ -1,0 +1,37 @@
+$ linux/onboard_user.sh --username jdoe --full-name "Jane Doe" --groups devs,support --create-groups --dry-run
+[04:46:57] group 'devs' does not exist - creating it
+[dry-run] groupadd devs
+[04:46:57] group 'support' does not exist - creating it
+[dry-run] groupadd support
+[04:46:57] creating user 'jdoe'
+[dry-run] useradd -m -s /bin/bash -c Jane\ Doe -G devs\,support jdoe
+[dry-run] would generate a 20-character random password and set it via chpasswd
+[dry-run] chage -d 0 jdoe
+[dry-run] mkdir -p /srv/shares/jdoe
+[dry-run] chown jdoe:jdoe /srv/shares/jdoe
+[dry-run] chmod 0700 /srv/shares/jdoe
+[dry-run] would record initial password for jdoe (not generated in dry-run)
+[04:46:57] done: jdoe (home: /home/jdoe, share: /srv/shares/jdoe)
+# exit code: 0
+
+$ linux/onboard_user.sh --csv examples/new_users.csv --create-groups --password-file /root/creds.csv
+[04:46:57] group 'devs' does not exist - creating it
+[04:46:57] group 'support' does not exist - creating it
+[04:46:57] creating user 'jdoe'
+[04:46:57] initial password for jdoe written to /root/creds.csv
+[04:46:57] done: jdoe (home: /home/jdoe, share: /srv/shares/jdoe)
+[04:46:57] creating user 'asmith'
+[04:46:57] initial password for asmith written to /root/creds.csv
+[04:46:57] done: asmith (home: /home/asmith, share: /srv/shares/asmith)
+# exit code: 0
+
+$ id jdoe; id asmith; stat -c "%A %U %n" /srv/shares/*; stat -c "%a %n" /root/creds.csv
+uid=1001(jdoe) gid=1003(jdoe) groups=1003(jdoe),1001(devs),1002(support)
+uid=1002(asmith) gid=1004(asmith) groups=1004(asmith),1001(devs)
+drwx------ asmith /srv/shares/asmith
+drwx------ jdoe /srv/shares/jdoe
+600 /root/creds.csv
+$ chage -l jdoe | head -2
+Last password change					: password must be changed
+Password expires					: password must be changed
+(the generated passwords stay in /root/creds.csv inside the container and are discarded with it)

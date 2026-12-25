@@ -1,0 +1,2 @@
+$ shellcheck linux/*.sh linux/tests/*.sh scripts/*.sh examples/ssh-demo/*.sh
+shellcheck: no findings (exit 0)

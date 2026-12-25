@@ -1,0 +1,12 @@
+# Runs healthcheck.py against the SSH targets
+FROM python:3.12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends openssh-client \
+    && rm -rf /var/lib/apt/lists/*
+COPY python/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+COPY python/healthcheck.py /app/healthcheck.py
+COPY examples/ssh-demo/hosts.demo.yaml /app/hosts.demo.yaml
+COPY examples/ssh-demo/runner-entrypoint.sh /usr/local/bin/runner-entrypoint.sh
+RUN chmod +x /usr/local/bin/runner-entrypoint.sh
+WORKDIR /app
+ENTRYPOINT ["/usr/local/bin/runner-entrypoint.sh"]

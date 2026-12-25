@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-12-25T04:47:21Z",
+  "tool": "healthcheck.py",
+  "version": "1.0.0",
+  "status": "critical",
+  "exit_code": 2,
+  "summary": {
+    "total": 3,
+    "ok": 0,
+    "warning": 2,
+    "critical": 0,
+    "unreachable": 1,
+    "unknown": 0
+  },
+  "hosts": [
+    {
+      "name": "ubuntu-target",
+      "address": "ubuntu-target",
+      "status": "warning",
+      "report": {
+        "tool": "health_check.sh",
+        "version": "1.0.0",
+        "host": "ubuntu-target",
+        "os": "Ubuntu 24.04.5 LTS",
+        "timestamp": "2026-12-25T04:47:21Z",
+        "status": "warning",
+        "exit_code": 1,
+        "thresholds": {
+          "warn_pct": 80,
+          "crit_pct": 90
+        },
+        "checks": [
+          {
+            "name": "disk:/keys",
+            "status": "ok",
+            "message": "/keys is 4% used (warn 80%, crit 90%)",
+            "mount": "/keys",
+            "filesystem": "/dev/sde",
+            "used_pct": 4,
+            "size_kb": 1055762868,
+            "avail_kb": 964085208
+          },
+          {
+            "name": "disk:/",
+            "status": "ok",
+            "message": "/ is 4% used (warn 80%, crit 90%)",
+            "mount": "/",
+            "filesystem": "overlay",
+            "used_pct": 4,
+            "size_kb": 1055762868,
+            "avail_kb": 964085208
+          },
+          {
+            "name": "updates",
+            "status": "warning",
+            "message": "6 pending update(s), 6 security",
+            "manager": "apt",
+            "pending": 6,
+            "security": 6
+          },
+          {
+            "name": "reboot",
+            "status": "ok",
+            "message": "no reboot required",
+            "reboot_required": false,
+            "source": "/var/run/reboot-required (absent)"
+          }
+        ]
+      }
+    },
+    {
+      "name": "rocky-target",
+      "address": "rocky-target",
+      "status": "warning",
+      "report": {
+        "tool": "health_check.sh",
+        "version": "1.0.0",
+        "host": "rocky-target",
+        "os": "Rocky Linux 9.9 (Blue Onyx)",
+        "timestamp": "2026-12-25T04:47:21Z",
+        "status": "warning",
+        "exit_code": 1,
+        "thresholds": {
+          "warn_pct": 70,
+          "crit_pct": 85
+        },
+        "checks": [
+          {
+            "name": "disk:/keys",
+            "status": "ok",
+            "message": "/keys is 4% used (warn 70%, crit 85%)",
+            "mount": "/keys",
+            "filesystem": "/dev/sde",
+            "used_pct": 4,
+            "size_kb": 1055762868,
+            "avail_kb": 964085208
+          },
+          {
+            "name": "disk:/",
+            "status": "ok",
+            "message": "/ is 4% used (warn 70%, crit 85%)",
+            "mount": "/",
+            "filesystem": "overlay",
+            "used_pct": 4,
+            "size_kb": 1055762868,
+            "avail_kb": 964085208
+          },
+          {
+            "name": "updates",
+            "status": "warning",
+            "message": "30 pending update(s), 21 security",
+            "manager": "dnf",
+            "pending": 30,
+            "security": 21
+          },
+          {
+            "name": "reboot",
+            "status": "ok",
+            "message": "no reboot required",
+            "reboot_required": false,
+            "source": "needs-restarting"
+          }
+        ]
+      }
+    },
+    {
+      "name": "offline-host",
+      "address": "offline-host.invalid",
+      "status": "unreachable",
+      "error": "gaierror: [Errno -2] Name or service not known"
+    }
+  ],
+  "notifications": {}
+}

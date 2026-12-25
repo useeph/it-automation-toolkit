@@ -1,0 +1,40 @@
+{
+    "tool": "health_check.sh",
+    "version": "1.0.0",
+    "host": "demo-ubuntu",
+    "os": "Ubuntu 24.04.5 LTS",
+    "timestamp": "2026-12-25T04:46:46Z",
+    "status": "warning",
+    "exit_code": 1,
+    "thresholds": {
+        "warn_pct": 80,
+        "crit_pct": 90
+    },
+    "checks": [
+        {
+            "name": "disk:/",
+            "status": "ok",
+            "message": "/ is 4% used (warn 80%, crit 90%)",
+            "mount": "/",
+            "filesystem": "overlay",
+            "used_pct": 4,
+            "size_kb": 1055762868,
+            "avail_kb": 963986540
+        },
+        {
+            "name": "updates",
+            "status": "warning",
+            "message": "6 pending update(s), 6 security",
+            "manager": "apt",
+            "pending": 6,
+            "security": 6
+        },
+        {
+            "name": "reboot",
+            "status": "ok",
+            "message": "no reboot required",
+            "reboot_required": false,
+            "source": "/var/run/reboot-required (absent)"
+        }
+    ]
+}

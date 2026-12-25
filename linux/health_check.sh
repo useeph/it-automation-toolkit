@@ -172,8 +172,9 @@ check_updates() {
             fi
             # rc 100 = updates available; count package lines (name.arch version repo)
             total=$(grep -cE '^[[:alnum:]_.+-]+\.[[:alnum:]_]+[[:space:]]+[^[:space:]]+[[:space:]]+[^[:space:]]+' <<<"$out" || true)
-            out=$(LC_ALL=C "$PKG_MANAGER" -q "$refresh_flag" updateinfo list --security 2>/dev/null || true)
-            security=$(grep -ciE '(sec|security)' <<<"$out" || true)
+            # same listing restricted to packages that fix a security advisory (cache already fresh)
+            out=$(LC_ALL=C "$PKG_MANAGER" -q -C check-update --security 2>/dev/null || true)
+            security=$(grep -cE '^[[:alnum:]_.+-]+\.[[:alnum:]_]+[[:space:]]+[^[:space:]]+[[:space:]]+[^[:space:]]+' <<<"$out" || true)
             ;;
         *)
             add_check "updates" "unknown" "no supported package manager (apt/dnf/yum) found" '"manager":"none"'
@@ -199,6 +200,9 @@ check_reboot() {
     if [[ -f /var/run/reboot-required ]]; then
         required="true"
         source="/var/run/reboot-required"
+    elif [[ "$PKG_MANAGER" == "apt" ]]; then
+        # Debian/Ubuntu: update-notifier/unattended-upgrades create the flag when needed
+        source="/var/run/reboot-required (absent)"
     elif command -v needs-restarting >/dev/null 2>&1; then
         if ! needs-restarting -r >/dev/null 2>&1; then
             # needs-restarting -r exits 1 when a reboot is needed

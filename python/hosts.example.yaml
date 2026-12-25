@@ -1,0 +1,27 @@
+# Example inventory for healthcheck.py. Copy to hosts.yaml and edit.
+# Keys under "defaults" apply to every host unless the host overrides them.
+defaults:
+  user: ops
+  port: 22
+  key_file: ~/.ssh/id_ed25519
+  timeout: 60
+  strict_host_key: true        # host must already be in ~/.ssh/known_hosts
+
+hosts:
+  # The machine running healthcheck.py (Python-native disk + reboot checks)
+  - name: monitoring-box
+    local: true
+
+  # Linux hosts: toolkit cloned to /opt/it-automation-toolkit
+  - name: web01
+    address: 192.0.2.11
+  - name: db01
+    address: 192.0.2.12
+    command: "sudo -n bash /opt/it-automation-toolkit/linux/health_check.sh --warn 75 --crit 90"
+
+  # Windows host with the OpenSSH server feature enabled
+  - name: fileserver01
+    address: 192.0.2.20
+    os: windows
+    user: svc-health
+    password_env: FILESERVER01_SSH_PASSWORD   # read from the environment, never stored here

@@ -1,0 +1,54 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+rootdir: /tmp/py
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collecting ... collected 37 items
+
+tests/test_healthcheck.py::test_load_inventory_applies_defaults PASSED   [  2%]
+tests/test_healthcheck.py::test_load_inventory_rejects_bad_files[hosts: notalist-'hosts' list] PASSED [  5%]
+tests/test_healthcheck.py::test_load_inventory_rejects_bad_files[hosts:\n  - address: 1.2.3.4-needs a 'name'] PASSED [  8%]
+tests/test_healthcheck.py::test_load_inventory_rejects_bad_files[hosts:\n  - name: a\n  - name: a-duplicate] PASSED [ 10%]
+tests/test_healthcheck.py::test_load_inventory_rejects_bad_files[hosts:\n  - name: a\n    os: solaris-os must be] PASSED [ 13%]
+tests/test_healthcheck.py::test_load_inventory_rejects_bad_files[hosts: [unclosed-invalid YAML] PASSED [ 16%]
+tests/test_healthcheck.py::test_load_inventory_missing_file PASSED       [ 18%]
+tests/test_healthcheck.py::test_example_inventory_is_valid PASSED        [ 21%]
+tests/test_healthcheck.py::test_classify_usage[10-ok] PASSED             [ 24%]
+tests/test_healthcheck.py::test_classify_usage[79.9-ok] PASSED           [ 27%]
+tests/test_healthcheck.py::test_classify_usage[80-warning] PASSED        [ 29%]
+tests/test_healthcheck.py::test_classify_usage[89.9-warning] PASSED      [ 32%]
+tests/test_healthcheck.py::test_classify_usage[90-critical] PASSED       [ 35%]
+tests/test_healthcheck.py::test_classify_usage[100-critical] PASSED      [ 37%]
+tests/test_healthcheck.py::test_disk_checks_uses_injected_usage PASSED   [ 40%]
+tests/test_healthcheck.py::test_overall_picks_worst_and_ignores_unknown PASSED [ 43%]
+tests/test_healthcheck.py::test_run_local_produces_report PASSED         [ 45%]
+tests/test_healthcheck.py::test_parse_report_tolerates_banner PASSED     [ 48%]
+tests/test_healthcheck.py::test_parse_report_returns_none_without_json PASSED [ 51%]
+tests/test_healthcheck.py::test_run_remote_executes_default_linux_command PASSED [ 54%]
+tests/test_healthcheck.py::test_run_remote_uses_strict_host_key_policy_by_default PASSED [ 56%]
+tests/test_healthcheck.py::test_run_remote_reads_password_from_env PASSED [ 59%]
+tests/test_healthcheck.py::test_run_remote_raises_on_non_json_output PASSED [ 62%]
+tests/test_healthcheck.py::test_run_remote_closes_client_when_connect_fails PASSED [ 64%]
+tests/test_healthcheck.py::test_check_host_converts_exceptions_to_unreachable PASSED [ 67%]
+tests/test_healthcheck.py::test_build_report_summary_and_exit_code PASSED [ 70%]
+tests/test_healthcheck.py::test_format_summary_lists_problems_only PASSED [ 72%]
+tests/test_healthcheck.py::test_notify_slack_posts_payload PASSED        [ 75%]
+tests/test_healthcheck.py::test_notify_slack_handles_errors PASSED       [ 78%]
+tests/test_healthcheck.py::test_github_issue_created_when_none_open PASSED [ 81%]
+tests/test_healthcheck.py::test_github_issue_comment_when_duplicate_open PASSED [ 83%]
+tests/test_healthcheck.py::test_github_issue_failure_returns_none PASSED [ 86%]
+tests/test_healthcheck.py::test_main_requires_a_target PASSED            [ 89%]
+tests/test_healthcheck.py::test_main_rejects_bad_thresholds PASSED       [ 91%]
+tests/test_healthcheck.py::test_main_end_to_end_with_notifications PASSED [ 94%]
+tests/test_healthcheck.py::test_main_no_notifications_when_healthy PASSED [ 97%]
+tests/test_healthcheck.py::test_main_github_without_token_does_not_call_api PASSED [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name             Stmts   Miss  Cover
+------------------------------------
+healthcheck.py     320     44    86%
+------------------------------------
+TOTAL              320     44    86%
+============================== 37 passed in 0.34s ==============================

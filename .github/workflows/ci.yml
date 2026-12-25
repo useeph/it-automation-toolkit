@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  shellcheck:
+    name: ShellCheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run shellcheck
+        run: |
+          shellcheck --version
+          shellcheck -x linux/*.sh linux/tests/*.sh scripts/*.sh examples/ssh-demo/*.sh
+
+  linux-integration:
+    name: Linux scripts (${{ matrix.image }})
+    runs-on: ubuntu-latest
+    needs: shellcheck
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["ubuntu:24.04", "rockylinux:9"]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Integration tests in a disposable container
+        run: |
+          docker run --rm -v "$PWD:/toolkit:ro" "${{ matrix.image }}" bash -c '
+            if command -v apt-get >/dev/null; then apt-get update -qq >/dev/null && apt-get install -y -qq python3 >/dev/null; fi
+            bash /toolkit/linux/tests/container_test.sh'
+
+  powershell:
+    name: PSScriptAnalyzer + Pester (${{ matrix.shell }})
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]   # Windows PowerShell 5.1 and PowerShell 7
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show version
+        run: $PSVersionTable
+      - name: Trust PSGallery
+        run: Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+      - name: Run analyzer and tests
+        run: ./windows/tests/Invoke-Tests.ps1 -ResultPath testResults.xml
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pester-${{ matrix.shell }}
+          path: testResults.xml
+
+  powershell-linux:
+    name: Pester on Linux (pwsh)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests with mocks on Linux
+        shell: pwsh
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          ./windows/tests/Invoke-Tests.ps1 -SkipAnalyzer
+
+  pytest:
+    name: pytest (Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        python: ["3.10", "3.12", "3.13"]
+        include:
+          - os: windows-latest
+            python: "3.12"
+    defaults:
+      run:
+        working-directory: python
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: python/requirements-dev.txt
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check .
+      - run: python -m pytest --cov=healthcheck --cov-report=term-missing
+
+  n8n-workflow:
+    name: n8n workflow is valid JSON and up to date
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python n8n/build_workflow.py
+          git diff --exit-code n8n/health_check_workflow.json
+          python -c "import json; w=json.load(open('n8n/health_check_workflow.json')); print(len(w['nodes']), 'nodes')"
+          node n8n/test_parse_node.js

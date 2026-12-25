@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-25T04:47:14Z",
+  "tool": "healthcheck.py",
+  "version": "1.0.0",
+  "status": "ok",
+  "exit_code": 0,
+  "summary": {
+    "total": 1,
+    "ok": 1,
+    "warning": 0,
+    "critical": 0,
+    "unreachable": 0,
+    "unknown": 0
+  },
+  "hosts": [
+    {
+      "name": "localhost",
+      "address": "local",
+      "status": "ok",
+      "report": {
+        "tool": "healthcheck.py",
+        "version": "1.0.0",
+        "host": "demo-python",
+        "os": "Debian GNU/Linux 13 (trixie)",
+        "timestamp": "2026-12-25T04:47:14Z",
+        "status": "ok",
+        "exit_code": 0,
+        "thresholds": {
+          "warn_pct": 80,
+          "crit_pct": 90
+        },
+        "checks": [
+          {
+            "name": "disk:/",
+            "status": "ok",
+            "message": "/ is 3.6% used (warn 80%, crit 90%)",
+            "mount": "/",
+            "used_pct": 3.6,
+            "free_gb": 919.42,
+            "size_gb": 1006.85
+          },
+          {
+            "name": "reboot",
+            "status": "ok",
+            "message": "no reboot flag present",
+            "reboot_required": false
+          }
+        ]
+      }
+    }
+  ],
+  "notifications": {}
+}
