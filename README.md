@@ -153,7 +153,7 @@ refuses to run outside a container:
 docker run --rm -v "$PWD:/toolkit:ro" rockylinux:9 bash /toolkit/linux/tests/container_test.sh
 docker run --rm -v "$PWD:/toolkit:ro" ubuntu:24.04 bash -c \
   'apt-get update -qq && apt-get install -y -qq python3 >/dev/null; bash /toolkit/linux/tests/container_test.sh'
-docker run --rm -v "$PWD:/mnt:ro" -w /mnt koalaman/shellcheck:stable -x linux/*.sh
+docker run --rm -v "$PWD:/mnt:ro" -w /mnt koalaman/shellcheck:v0.11.0 -x linux/*.sh
 ```
 
 ## Python aggregator

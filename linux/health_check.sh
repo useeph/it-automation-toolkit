@@ -18,7 +18,7 @@
 
 set -uo pipefail
 
-VERSION="1.0.0"
+SCRIPT_VERSION="1.0.0"
 WARN_PCT=80
 CRIT_PCT=90
 UPDATES_WARN=1
@@ -50,7 +50,7 @@ while [[ $# -gt 0 ]]; do
         --output) [[ $# -ge 2 ]] || die "--output needs a value"; OUTPUT="$2"; shift 2 ;;
         --pretty) PRETTY=1; shift ;;
         -h|--help) usage; exit 0 ;;
-        --version) echo "$VERSION"; exit 0 ;;
+        --version) echo "$SCRIPT_VERSION"; exit 0 ;;
         *) die "unknown argument: $1 (see --help)" ;;
     esac
 done
@@ -251,7 +251,7 @@ for c in "${CHECKS[@]}"; do
 done
 
 JSON=$(printf '{"tool":"health_check.sh","version":"%s","host":"%s","os":"%s","timestamp":"%s","status":"%s","exit_code":%d,"thresholds":{"warn_pct":%d,"crit_pct":%d},"checks":[%s]}' \
-    "$VERSION" "$(json_escape "$HOST")" "$(json_escape "$OS_NAME")" "$NOW" "$OVERALL" "$WORST" \
+    "$SCRIPT_VERSION" "$(json_escape "$HOST")" "$(json_escape "$OS_NAME")" "$NOW" "$OVERALL" "$WORST" \
     "$WARN_PCT" "$CRIT_PCT" "$joined")
 
 if (( PRETTY == 1 )) && command -v python3 >/dev/null 2>&1; then

@@ -28,7 +28,7 @@ step() { echo ">> $*" >&2; }
 step "shellcheck"
 {
     echo "\$ shellcheck linux/*.sh linux/tests/*.sh scripts/*.sh examples/ssh-demo/*.sh"
-    docker run --rm -v "$MOUNT:/mnt:ro" -w /mnt koalaman/shellcheck:stable -x \
+    docker run --rm -v "$MOUNT:/mnt:ro" -w /mnt koalaman/shellcheck:v0.11.0 -x \
         linux/health_check.sh linux/software_inventory.sh linux/onboard_user.sh \
         linux/tests/container_test.sh scripts/capture_samples.sh \
         examples/ssh-demo/target-entrypoint.sh examples/ssh-demo/runner-entrypoint.sh \
